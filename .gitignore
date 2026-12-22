@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+yolov8n.pt
+*.mp4
+*.avi
+*.mov
+node_modules/
+target/
+dist/

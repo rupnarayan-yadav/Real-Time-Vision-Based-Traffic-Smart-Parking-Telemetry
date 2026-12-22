@@ -1,0 +1,78 @@
+{
+  "cameras": [
+    {
+      "camera_id": "cam-north",
+      "name": "North Avenue Parking",
+      "source": "north-avenue.mp4",
+      "zones": [
+        {
+          "zone_id": "north-slot-01",
+          "name": "North Slot 01",
+          "zone_type": "PARKING_SLOT",
+          "polygon": [[0.08, 0.56], [0.25, 0.56], [0.25, 0.94], [0.08, 0.94]]
+        },
+        {
+          "zone_id": "north-slot-02",
+          "name": "North Slot 02",
+          "zone_type": "PARKING_SLOT",
+          "polygon": [[0.28, 0.56], [0.45, 0.56], [0.45, 0.94], [0.28, 0.94]]
+        },
+        {
+          "zone_id": "north-slot-03",
+          "name": "North Slot 03",
+          "zone_type": "PARKING_SLOT",
+          "polygon": [[0.48, 0.56], [0.65, 0.56], [0.65, 0.94], [0.48, 0.94]]
+        },
+        {
+          "zone_id": "north-no-parking-01",
+          "name": "Bus Stop No-Parking Area",
+          "zone_type": "NO_PARKING",
+          "polygon": [[0.75, 0.52], [0.96, 0.52], [0.96, 0.88], [0.75, 0.88]]
+        },
+        {
+          "zone_id": "north-intersection",
+          "name": "North Avenue Intersection",
+          "zone_type": "TRAFFIC",
+          "polygon": [[0.28, 0.08], [0.75, 0.08], [0.75, 0.46], [0.28, 0.46]]
+        }
+      ]
+    },
+    {
+      "camera_id": "cam-central",
+      "name": "Central Market Junction",
+      "source": "central-market.mp4",
+      "zones": [
+        {
+          "zone_id": "central-slot-01",
+          "name": "Central Slot 01",
+          "zone_type": "PARKING_SLOT",
+          "polygon": [[0.05, 0.62], [0.23, 0.62], [0.23, 0.95], [0.05, 0.95]]
+        },
+        {
+          "zone_id": "central-slot-02",
+          "name": "Central Slot 02",
+          "zone_type": "PARKING_SLOT",
+          "polygon": [[0.26, 0.62], [0.44, 0.62], [0.44, 0.95], [0.26, 0.95]]
+        },
+        {
+          "zone_id": "central-slot-03",
+          "name": "Central Slot 03",
+          "zone_type": "PARKING_SLOT",
+          "polygon": [[0.47, 0.62], [0.65, 0.62], [0.65, 0.95], [0.47, 0.95]]
+        },
+        {
+          "zone_id": "central-no-parking-01",
+          "name": "Market Loading No-Parking Area",
+          "zone_type": "NO_PARKING",
+          "polygon": [[0.72, 0.58], [0.96, 0.58], [0.96, 0.91], [0.72, 0.91]]
+        },
+        {
+          "zone_id": "central-intersection",
+          "name": "Central Market Junction",
+          "zone_type": "TRAFFIC",
+          "polygon": [[0.22, 0.08], [0.78, 0.08], [0.78, 0.48], [0.22, 0.48]]
+        }
+      ]
+    }
+  ]
+}
