@@ -58,7 +58,7 @@ services:
   postgres:
     image: postgres:17-alpine
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-telemetry}
       POSTGRES_USER: ${POSTGRES_USER:-telemetry}

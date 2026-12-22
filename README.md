@@ -28,7 +28,8 @@ docker compose logs --follow cv-worker
 
 The mock producer is enabled by default and publishes events every 1–2 seconds.
 Kafka is available to host tools at `localhost:29092`; Redis and PostgreSQL are
-available at `localhost:6379` and `localhost:5432`.
+available at `localhost:6379` and `localhost:5433`. The PostgreSQL host port
+defaults to 5433 to avoid colliding with a local PostgreSQL installation.
 
 Read the generated Kafka events in another PowerShell window:
 
@@ -86,8 +87,10 @@ docker compose up --build --detach
 docker compose logs --follow cv-worker
 ```
 
-The container downloads `yolov8n.pt` on first real-inference startup. Set
-`MODEL_PATH` to a local model path if you want to supply weights yourself.
+The Docker image installs CPU-only PyTorch wheels to keep the local inference
+image smaller and avoids requiring an NVIDIA runtime. The container downloads
+`yolov8n.pt` on first real-inference startup. Set `MODEL_PATH` to a local model
+path if you want to supply weights yourself.
 `FRAME_SKIP` controls inference sampling; `DEBOUNCE_CHECKS` must be at least 4,
 and `VIOLATION_THRESHOLD_SEC` controls the no-parking dwell threshold.
 
