@@ -1,9 +1,8 @@
 # Real-Time Vision-Based Traffic & Smart Parking Telemetry
 
-Monorepo for a multi-camera traffic and smart-parking telemetry system. This
-initial implementation includes the local infrastructure, PostgreSQL schema,
-and the Python CV worker. The Spring Boot API and React dashboard are the next
-implementation stage; they are not included yet.
+Monorepo for a multi-camera traffic and smart-parking telemetry system. The
+Docker Compose stack runs Kafka, Redis, PostgreSQL, a Python CV/mock worker, a
+Spring Boot API/WebSocket consumer, and a React dashboard.
 
 ## Current capabilities
 
@@ -14,22 +13,53 @@ implementation stage; they are not included yet.
 - `USE_MOCK_STREAM=true` publishes synthetic detections, slot transitions,
   congestion, and dwell violations without downloading or running YOLO.
 - Synthetic MP4 feed generator for exercising video ingestion.
+- Spring Boot consumes the three Kafka topics, caches live state and event
+  deduplication in Redis, and persists parking transitions and violations in
+  PostgreSQL.
+- REST endpoints hydrate the dashboard and STOMP over WebSocket broadcasts
+  live events to the React client.
+- React dashboard shows parking occupancy, congestion history, alerts, and
+  WebSocket status.
 
 ## Run infrastructure and mock event producer (Windows PowerShell)
 
-From the repository root:
+From the repository root, start the full stack:
 
 ```powershell
-Copy-Item .env.example .env
 docker compose up --build --detach
 docker compose ps
-docker compose logs --follow cv-worker
+Start-Process http://localhost:5173
 ```
 
-The mock producer is enabled by default and publishes events every 1–2 seconds.
-Kafka is available to host tools at `localhost:29092`; Redis and PostgreSQL are
-available at `localhost:6379` and `localhost:5433`. The PostgreSQL host port
-defaults to 5433 to avoid colliding with a local PostgreSQL installation.
+The dashboard is at `http://localhost:5173`. The API is at
+`http://localhost:8081/api/v1`; its host port defaults to 8081 to avoid
+colliding with a local service on 8080. The mock producer is enabled by default
+and publishes events every 1–2 seconds. Kafka, Redis, and PostgreSQL are
+available to host tools at `localhost:29092`, `localhost:6379`, and
+`localhost:5433`, respectively. PostgreSQL uses port 5433 to avoid colliding
+with a local PostgreSQL installation.
+
+The local demo database defaults to `telemetry` / `telemetry`. To use an
+environment file, copy `.env.example` to `.env` and adjust the host ports or
+local-only settings before starting. Do not use the example credentials outside
+local development.
+
+Check the API and seeded configuration:
+
+```powershell
+Invoke-RestMethod http://localhost:8081/api/v1/health
+Invoke-RestMethod http://localhost:8081/api/v1/cameras
+Invoke-RestMethod http://localhost:8081/api/v1/state/live
+Invoke-RestMethod http://localhost:8081/api/v1/violations
+```
+
+Watch service logs:
+
+```powershell
+docker compose logs --follow telemetry-backend
+docker compose logs --follow dashboard
+docker compose logs --follow cv-worker
+```
 
 Read the generated Kafka events in another PowerShell window:
 
@@ -94,13 +124,16 @@ path if you want to supply weights yourself.
 `FRAME_SKIP` controls inference sampling; `DEBOUNCE_CHECKS` must be at least 4,
 and `VIOLATION_THRESHOLD_SEC` controls the no-parking dwell threshold.
 
-## Validate the CV worker
+## Validate the services
 
 ```powershell
 python -m unittest discover -s services\cv-worker\tests
 python -m compileall -q services\cv-worker sample-videos
 docker compose config
 ```
+
+Backend: `mvn test` from `services/telemetry-backend`. Dashboard:
+`npm ci; npm run build` from `services/dashboard`.
 
 ## Event topics
 

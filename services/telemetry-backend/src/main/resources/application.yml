@@ -1,0 +1,42 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: telemetry-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/telemetry}
+    username: ${SPRING_DATASOURCE_USERNAME:telemetry}
+    password: ${SPRING_DATASOURCE_PASSWORD:telemetry}
+    hikari:
+      maximum-pool-size: 12
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:redis}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 2s
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: telemetry-backend
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+      concurrency: 3
+
+telemetry:
+  zone-config-path: ${ZONE_CONFIG_PATH:/app/config/zones.json}
+  redis-state-ttl-seconds: ${REDIS_STATE_TTL_SECONDS:300}
+  deduplication-ttl-hours: ${DEDUPLICATION_TTL_HOURS:24}
